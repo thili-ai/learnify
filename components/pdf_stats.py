@@ -1,5 +1,5 @@
 import streamlit as st
-import fitz  # PyMuPDF
+import pymupdf as fitz  # PyMuPDF
 import io
 from typing import Dict, Any
 import pandas as pd
