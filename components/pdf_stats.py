@@ -1,5 +1,5 @@
 import streamlit as st
-import pymupdf as fitz  # PyMuPDF
+import pymupdf  # PyMuPDF
 import io
 from typing import Dict, Any
 import pandas as pd
@@ -19,7 +19,7 @@ def get_pdf_statistics(pdf_content: bytes) -> Dict[str, Any]:
         pdf_stream = io.BytesIO(pdf_content)
         
         # Open the PDF from bytes
-        doc = fitz.open(stream=pdf_stream, filetype="pdf")
+        doc = pymupdf.open(stream=pdf_stream, filetype="pdf")
         
         # Initialize counters
         total_images = 0

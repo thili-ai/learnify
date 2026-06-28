@@ -1,4 +1,4 @@
-import pymupdf as fitz  # PyMuPDF
+import pymupdf  # PyMuPDF
 import io
 from typing import List, Union
 
@@ -48,7 +48,7 @@ def extract_text_from_pages(pdf_content: bytes, page_numbers: str) -> str:
         pdf_stream = io.BytesIO(pdf_content)
         
         # Open the PDF
-        doc = fitz.open(stream=pdf_stream, filetype="pdf")
+        doc = pymupdf.open(stream=pdf_stream, filetype="pdf")
         
         # Validate page numbers
         if not pages_to_extract:
