@@ -19,10 +19,10 @@ def get_llm(provider: str = "openai") -> Any:
     try:
         if provider == "openai":
             api_key = st.secrets["openai"]["api_key"]
-            return ChatOpenAI(temperature=0, api_key=api_key)
+            return ChatOpenAI(model="gpt-4o-mini", temperature=0, api_key=api_key)
         elif provider == "groq":
             api_key = st.secrets["groq"]["api_key"]
-            return ChatGroq(temperature=0, api_key=api_key)
+            return ChatGroq(model="llama-3.1-8b-instant", temperature=0, api_key=api_key)
         else:
             raise ValueError(f"Unsupported provider: {provider}")
     except KeyError:
@@ -75,7 +75,7 @@ def generate_quiz(text: str, provider: str = "openai") -> Dict[str, Any]:
             "type": "quiz",
             "content": quiz_data,
             "metadata": {
-                "model": "gpt-4" if provider == "openai" else "mixtral-8x7b-32768",
+                "model": "gpt-4o-mini" if provider == "openai" else "llama-3.1-8b-instant",
                 "provider": provider,
                 "timestamp": "current_time"
             }

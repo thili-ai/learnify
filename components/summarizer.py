@@ -22,7 +22,7 @@ def summarize_text(text: str) -> str:
     
     # Initialize OpenAI LLM
     llm = ChatOpenAI(
-        model="gpt-4-turbo-preview",
+        model="gpt-4o-mini",
         temperature=0,
         api_key=st.secrets["openai"]["api_key"]
     )
@@ -53,7 +53,7 @@ def generate_summary(text: str) -> Dict[str, Any]:
             "content": summary,
             "metadata": {
                 "provider": "openai",
-                "model": "gpt-4-turbo-preview"
+                "model": "gpt-4o-mini"
             }
         }
         
