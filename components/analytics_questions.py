@@ -19,10 +19,12 @@ def get_llm(provider: str = "openai") -> Any:
     try:
         if provider == "openai":
             api_key = st.secrets["openai"]["api_key"]
-            return ChatOpenAI(model="gpt-4o-mini", temperature=0, api_key=api_key)
+            return ChatOpenAI(model="gpt-4o-mini", temperature=0, api_key=api_key,
+                              model_kwargs={"response_format": {"type": "json_object"}})
         elif provider == "groq":
             api_key = st.secrets["groq"]["api_key"]
-            return ChatGroq(model="llama-3.1-8b-instant", temperature=0, api_key=api_key)
+            return ChatGroq(model="llama-3.1-8b-instant", temperature=0, api_key=api_key,
+                            model_kwargs={"response_format": {"type": "json_object"}})
         else:
             raise ValueError(f"Unsupported provider: {provider}")
     except KeyError:
