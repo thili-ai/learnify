@@ -1,15 +1,15 @@
 [project]
 name = "learnify"
 version = "0.1.0"
-description = "Add your description here"
+description = "Learnify — an AI learning assistant that turns PDFs into summaries, quizzes, and analytical questions."
 readme = "README.md"
 requires-python = ">=3.12"
+license = "MIT"
 dependencies = [
-    "langchain-groq>=0.3.2",
-    "langchain-openai>=0.3.12",
-    "langgraph>=0.3.27",
-    "pdfplumber>=0.11.6",
-    "pymupdf>=1.25.5",
     "streamlit>=1.44.1",
-    "streamlit-oauth>=0.1.14",
+    "pymupdf>=1.25.5",
+    "pandas>=2.0",
+    "langchain-core>=0.3",
+    "langchain-openai>=0.3.12",
+    "langchain-groq>=0.3.2",
 ]

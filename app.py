@@ -1,27 +1,4 @@
 import streamlit as st
-# Remove the direct import of streamlit_oauth as it's now handled in the component
-# import streamlit_oauth
-from components.auth import authenticate_google # Import the new function
-
-# --- Remove Google OAuth Configuration loading --- 
-# The following lines are moved to components/auth.py
-# try:
-#     client_id = st.secrets["google_oauth"]["client_id"]
-#     client_secret = st.secrets["google_oauth"]["client_secret"]
-#     redirect_uri = st.secrets["google_oauth"]["redirect_uri"]
-# except KeyError:
-#     st.error("Google OAuth credentials not found in secrets.toml.")
-#     st.info("Please create a `.streamlit/secrets.toml` file with your Google Client ID, Client Secret, and Redirect URI.")
-#     st.stop()
-# except FileNotFoundError:
-#      st.error("Secrets file not found.")
-#      st.info("Please create a `.streamlit/secrets.toml` file in your project root.")
-#      st.stop()
-
-
-# --- Call the Authentication Function from the component ---
-# user_info = streamlit_oauth.google_oauth(...)
-# user_info = authenticate_google()
 
 # --- App Logic ---
 st.title("Learnify Your Personal Tutor")

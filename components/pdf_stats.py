@@ -15,8 +15,11 @@ def get_pdf_statistics(pdf_content: bytes) -> Dict[str, Any]:
         Dictionary containing PDF statistics
     """
     try:
+        # Create a BytesIO object from the PDF content
+        pdf_stream = io.BytesIO(pdf_content)
+        
         # Open the PDF from bytes
-        doc = fitz.open(stream=pdf_content, filetype="pdf")
+        doc = fitz.open(stream=pdf_stream, filetype="pdf")
         
         # Initialize counters
         total_images = 0
@@ -48,11 +51,14 @@ def get_pdf_statistics(pdf_content: bytes) -> Dict[str, Any]:
         # Get metadata
         metadata = doc.metadata
         
+        # Get total pages
+        total_pages = len(doc)
+        
         # Close the document
         doc.close()
         
         return {
-            "total_pages": len(doc),
+            "total_pages": total_pages,
             "total_images": total_images,
             "total_text_blocks": total_text_blocks,
             "total_lines": total_lines,
@@ -64,17 +70,17 @@ def get_pdf_statistics(pdf_content: bytes) -> Dict[str, Any]:
     except Exception as e:
         raise Exception(f"Error analyzing PDF: {str(e)}")
 
-def display_pdf_statistics(pdf_file: io.BytesIO):
+def display_pdf_statistics(pdf_content: bytes):
     """
     Display PDF statistics in a Streamlit interface.
     
     Args:
-        pdf_file: A BytesIO object containing the PDF file
+        pdf_content: The PDF file content as bytes
     """
     try:
-        stats = get_pdf_statistics(pdf_file.read())
+        stats = get_pdf_statistics(pdf_content)
         
-        # Display basic statistics
+        # Display basic statistics in columns
         col1, col2, col3 = st.columns(3)
         with col1:
             st.metric("Total Pages", stats["total_pages"])
@@ -83,7 +89,7 @@ def display_pdf_statistics(pdf_file: io.BytesIO):
         with col3:
             st.metric("Total Text Blocks", stats["total_text_blocks"])
         
-        # Display text statistics
+        # Display text statistics in columns
         col1, col2, col3 = st.columns(3)
         with col1:
             st.metric("Total Lines", stats["total_lines"])
@@ -92,10 +98,12 @@ def display_pdf_statistics(pdf_file: io.BytesIO):
         with col3:
             st.metric("Total Characters", stats["total_characters"])
         
-        # Display metadata
-        st.subheader("Document Metadata")
-        metadata_df = pd.DataFrame([stats["metadata"]])
-        st.dataframe(metadata_df)
-        
+        # Display metadata if available
+        if stats['metadata']:
+            st.subheader("Document Metadata")
+            for key, value in stats['metadata'].items():
+                if value:  # Only display non-empty metadata
+                    st.write(f"{key}: {value}")
+                    
     except Exception as e:
-        st.error(f"Error analyzing PDF: {str(e)}") 
+        st.error(f"Error displaying PDF statistics: {str(e)}") 
