@@ -12,9 +12,9 @@
 
 The LLM provider is swappable — **OpenAI** or **Groq**.
 
-## 📚 Built in a Learn Fast course
+## 📚 Built in an askThili course
 
-Learnify is the project you build, section by section, in the **[Learn Fast](https://learnfast.thili.ai) course "Learning Assistant."** This repo is the finished reference — use it to **check your work** or just run the app.
+Learnify is the project you build, section by section, in the **[askThili](https://ask.thili.ai) course "Learning Assistant."** This repo is the finished reference — use it to **check your work** or just run the app.
 
 | Section | What you build | Files |
 |---|---|---|
